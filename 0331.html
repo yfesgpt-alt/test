@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>〈桃花源記〉素養導向線上測驗（只能作答一次）</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700;800&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --ink:#0f172a;
+      --muted:#64748b;
+      --primary:#0f766e;
+      --primary-soft:#ecfeff;
+      --accent:#f59e0b;
+      --danger:#dc2626;
+      --success:#15803d;
+      --border:#e2e8f0;
+      --shadow:0 14px 32px rgba(15,23,42,.08);
+      --radius-lg:20px;
+      --radius-md:14px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:"Noto Sans TC", system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background:linear-gradient(180deg,#f8fafc 0%, #eefdfb 100%);
+      color:var(--ink);
+      line-height:1.75;
+      padding-bottom:100px;
+    }
+    header{
+      max-width:960px;
+      margin:28px auto 14px;
+      padding:0 16px;
+      text-align:center;
+    }
+    header h1{
+      margin:0 0 8px;
+      font-family:"Noto Serif TC", serif;
+      font-size:clamp(1.7rem, 2.6vw, 2.5rem);
+      letter-spacing:1px;
+    }
+    header p{
+      margin:0;
+      color:var(--muted);
+      font-size:1rem;
+    }
+
+    .wrap{
+      max-width:960px;
+      margin:0 auto;
+      padding:0 16px;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius-lg);
+      box-shadow:var(--shadow);
+      padding:18px;
+      margin:16px 0;
+    }
+
+    .notice{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      background:#fff7ed;
+      border:1px solid #fed7aa;
+      color:#7c2d12;
+    }
+    .badge{
+      flex:none;
+      width:36px;
+      height:36px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:var(--accent);
+      color:#fff;
+      font-weight:800;
+    }
+    .notice b{
+      display:block;
+      margin-bottom:4px;
+    }
+
+    .meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      justify-content:center;
+      margin-top:12px;
+    }
+    .pill{
+      border:1px solid var(--border);
+      background:#f8fafc;
+      border-radius:999px;
+      padding:7px 12px;
+      color:var(--muted);
+      font-size:.93rem;
+    }
+
+    .q{
+      border:1px solid var(--border);
+      border-radius:var(--radius-lg);
+      padding:18px;
+      margin-bottom:16px;
+      background:#fff;
+      transition:.18s ease;
+    }
+    .q:hover{
+      border-color:#99f6e4;
+      box-shadow:0 10px 24px rgba(15,118,110,.06);
+    }
+
+    .qhead{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      margin-bottom:10px;
+    }
+    .qnum{
+      flex:none;
+      width:38px;
+      height:38px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:var(--primary);
+      color:#fff;
+      font-weight:800;
+    }
+    .qtitle{
+      font-size:1.08rem;
+      font-weight:800;
+      margin-top:3px;
+    }
+    .qsrc{
+      margin-top:5px;
+      color:var(--muted);
+      font-size:.92rem;
+    }
+
+    .opts{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:10px;
+      margin-top:12px;
+    }
+    @media (min-width:760px){
+      .opts{grid-template-columns:1fr 1fr;}
+    }
+
+    label.opt{
+      position:relative;
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      border:1px solid var(--border);
+      border-radius:var(--radius-md);
+      background:#f8fafc;
+      padding:12px;
+      cursor:pointer;
+      transition:.18s ease;
+      min-height:68px;
+    }
+    label.opt:hover{
+      background:var(--primary-soft);
+      border-color:#5eead4;
+      transform:translateY(-1px);
+    }
+    label.opt input{
+      position:absolute;
+      opacity:0;
+      pointer-events:none;
+    }
+    .dot{
+      margin-top:2px;
+      width:18px;
+      height:18px;
+      border-radius:50%;
+      border:2px solid #94a3b8;
+      background:#fff;
+      flex:none;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    label.opt input:checked + .dot{
+      border-color:var(--primary);
+      background:var(--primary);
+      box-shadow:0 0 0 4px rgba(15,118,110,.16);
+    }
+    .dot::after{
+      content:"";
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:#fff;
+      opacity:0;
+    }
+    label.opt input:checked + .dot::after{
+      opacity:1;
+    }
+    .otxt{
+      font-weight:700;
+      line-height:1.5;
+    }
+
+    .actions{
+      position:fixed;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:12px;
+      width:calc(100% - 20px);
+      max-width:960px;
+      background:rgba(255,255,255,.92);
+      backdrop-filter:blur(10px);
+      border:1px solid var(--border);
+      border-radius:999px;
+      box-shadow:0 20px 40px rgba(15,23,42,.12);
+      padding:10px 12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      z-index:50;
+    }
+    .progress{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:220px;
+      flex:1;
+    }
+    .bar{
+      height:8px;
+      background:#e2e8f0;
+      border-radius:999px;
+      overflow:hidden;
+      flex:1;
+      min-width:110px;
+    }
+    .bar > div{
+      height:100%;
+      width:0%;
+      background:var(--primary);
+      transition:width .25s ease;
+    }
+
+    .btns{
+      display:flex;
+      gap:10px;
+    }
+    .btn{
+      border:none;
+      border-radius:999px;
+      padding:10px 16px;
+      font-weight:800;
+      cursor:pointer;
+      transition:.18s ease;
+      white-space:nowrap;
+    }
+    .btn-primary{
+      background:var(--ink);
+      color:#fff;
+    }
+    .btn-primary:hover{
+      background:var(--primary);
+      transform:scale(1.02);
+    }
+    .btn-ghost{
+      background:#f1f5f9;
+      color:var(--ink);
+      border:1px solid var(--border);
+    }
+    .btn-ghost:hover{
+      background:#e2e8f0;
+    }
+    .btn:disabled{
+      cursor:not-allowed;
+      background:#cbd5e1 !important;
+      color:#475569 !important;
+      transform:none !important;
+    }
+
+    #result{
+      display:none;
+      animation:fadeIn .35s ease;
+    }
+    @keyframes fadeIn{
+      from{opacity:0;transform:translateY(8px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+    .score{
+      font-family:"Noto Serif TC", serif;
+      font-size:clamp(2.7rem, 5vw, 4.3rem);
+      color:var(--primary);
+      line-height:1;
+      margin:6px 0 8px;
+      font-weight:900;
+      text-align:center;
+    }
+    .rtitle{
+      text-align:center;
+      font-size:1.35rem;
+      font-weight:900;
+      margin:0 0 6px;
+    }
+    .rmsg{
+      text-align:center;
+      color:var(--muted);
+      margin:0;
+    }
+    .review{
+      margin-top:18px;
+      border-top:1px dashed var(--border);
+      padding-top:14px;
+    }
+    .wrong{
+      background:#fff5f5;
+      border:1px solid #fecaca;
+      border-left:6px solid var(--danger);
+      border-radius:var(--radius-md);
+      padding:12px;
+      margin:10px 0;
+    }
+    .right{
+      color:var(--success);
+      font-weight:900;
+    }
+
+    .overlay{
+      display:none;
+      position:fixed;
+      inset:0;
+      background:rgba(2,6,23,.65);
+      z-index:100;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+    }
+    .modal{
+      width:100%;
+      max-width:520px;
+      background:#fff;
+      border-radius:var(--radius-lg);
+      border:1px solid var(--border);
+      box-shadow:0 30px 70px rgba(0,0,0,.22);
+      padding:18px;
+    }
+    .modal h3{
+      margin:0 0 8px;
+    }
+    .modal p{
+      margin:0;
+      color:var(--muted);
+    }
+    .modal .mact{
+      display:flex;
+      justify-content:flex-end;
+      margin-top:14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>〈桃花源記〉素養導向線上測驗</h1>
+    <p>10題選擇題｜每題10分｜總分100分｜送出後只能作答一次</p>
+    <div class="meta">
+      <span class="pill">題型：應用／情境化（素養導向）選擇題</span>
+      <span class="pill">建議年段：國中～高中</span>
+      <span class="pill">出題依據：你上傳的〈桃花源記〉第1～3頁</span>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="card notice">
+      <div class="badge">!</div>
+      <div>
+        <b>重要提醒（只能作答一次）</b>
+        <div>本測驗會用 <b>localStorage</b> 記錄是否已繳交。繳交後會鎖定，避免重複作答。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <form id="quizForm"></form>
+
+      <div id="result" class="card">
+        <div class="score" id="scoreText">0</div>
+        <div class="rtitle" id="resultTitle">測驗完成</div>
+        <p class="rmsg" id="resultMsg"></p>
+        <div class="review" id="review"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <div class="progress">
+      <div style="font-weight:900;color:var(--primary);">作答度 <span id="doneCount">0</span>/10</div>
+      <div class="bar"><div id="barFill"></div></div>
+    </div>
+    <div class="btns">
+      <button class="btn btn-ghost" type="button" onclick="scrollToTopPage()">回到最上面</button>
+      <button id="submitBtn" class="btn btn-primary" type="button" onclick="submitQuiz()">送出</button>
+    </div>
+  </div>
+
+  <div id="overlay" class="overlay">
+    <div class="modal">
+      <h3>還有題目未作答</h3>
+      <p id="modalMsg">請先完成所有題目，再送出測驗。</p>
+      <div class="mact">
+        <button class="btn btn-primary" type="button" onclick="closeModal()">我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUIZ_ID = "taohuayuan_t6_once_v1";
+    const LOCK_KEY = QUIZ_ID + "_locked";
+    const ANSWER_KEY = QUIZ_ID + "_answers";
+    const SCORE_KEY = QUIZ_ID + "_score";
+
+    const QUESTIONS = [
+      {
+        id: "q1",
+        text: "學校舉辦「理想社區設計比賽」，甲組提案強調綠地、農田、水池與居民互助，追求安定和樂；乙組提案則主打高樓商圈與觀光消費。若以〈桃花源記〉的精神來看，哪一組更接近桃花源的生活理想？",
+        src: "出處：第2頁「土地平曠，屋舍儼然，有良田、美池、桑、竹之屬……並怡然自樂。」",
+        options: [
+          {k:"A", t:"甲組，因為強調自然環境與快樂生活"},
+          {k:"B", t:"甲組，因為重視軍事防禦與外來競爭"},
+          {k:"C", t:"乙組，因為繁華熱鬧最符合桃花源"},
+          {k:"D", t:"乙組，因為商業發展代表最理想社會"}
+        ],
+        ans: "A",
+        explain: "桃花源重點在自然和諧、生活安定、人民自得其樂，不在商業繁華。"
+      },
+      {
+        id: "q2",
+        text: "班上討論「面對陌生的新環境，該怎麼做才比較恰當？」若依漁人初入桃花源的經驗，下列哪一項最值得學習？",
+        src: "出處：第1頁「忽逢桃花林……欲窮其林……便捨船，從口入。」",
+        options: [
+          {k:"A", t:"遇到陌生環境時立刻對外直播分享"},
+          {k:"B", t:"保持好奇並審慎探索，先觀察再行動"},
+          {k:"C", t:"凡是新環境都應立刻離開，不必了解"},
+          {k:"D", t:"只要看到特別景象，就能直接占為己有"}
+        ],
+        ans: "B",
+        explain: "漁人先觀察、再前行探索，展現的是好奇但不魯莽的態度。"
+      },
+      {
+        id: "q3",
+        text: "若某個社群長期與外界隔絕，以致對後來的重大歷史變化幾乎不了解，最接近桃花源居民的哪一種情況？",
+        src: "出處：第3頁「乃不知有漢，無論魏、晉！」",
+        options: [
+          {k:"A", t:"資訊過多，無法選擇重點"},
+          {k:"B", t:"因與外界往來頻繁，所以掌握最新局勢"},
+          {k:"C", t:"因長期封閉，造成歷史認知停留在過去"},
+          {k:"D", t:"刻意研究歷史，所以比外界知道更多"}
+        ],
+        ans: "C",
+        explain: "桃花源居民因與外界隔絕，對後續朝代變遷幾乎無所知。"
+      },
+      {
+        id: "q4",
+        text: "某地區為了保護獨特生態，居民希望遊客不要在網路上大量宣傳位置，這種想法最接近桃花源中哪一句話所反映的態度？",
+        src: "出處：第3頁「此中人語云：『不足為外人道也。』」",
+        options: [
+          {k:"A", t:"希望外界都來參觀，增加知名度"},
+          {k:"B", t:"擔心外人進入後破壞原本安定生活"},
+          {k:"C", t:"認為秘密越多越能賺錢"},
+          {k:"D", t:"表示對外界一無所知，所以無法交流"}
+        ],
+        ans: "B",
+        explain: "桃花源居民不願外傳，反映的是維持原有秩序與生活方式的想法。"
+      },
+      {
+        id: "q5",
+        text: "社會課上討論「戰亂時人民可能作何選擇」。若要用桃花源居民祖先的行動作例子，下列哪一項最適合作為結論？",
+        src: "出處：第2頁「先世避秦時亂，率妻子、邑人來此絕境。」",
+        options: [
+          {k:"A", t:"戰亂時人們可能尋求遠離衝突、重新安身立命的地方"},
+          {k:"B", t:"只要有戰亂，人們一定會主動參與政治鬥爭"},
+          {k:"C", t:"所有人都會選擇返回原地，不會遷徙"},
+          {k:"D", t:"人們通常在亂世中追求更熱鬧的城市生活"}
+        ],
+        ans: "A",
+        explain: "桃花源先民是因避亂而遷入，重點在尋求安全與安定。"
+      },
+      {
+        id: "q6",
+        text: "如果某縣市想用〈桃花源記〉做觀光宣傳，主打『來了之後很想再回去，卻不容易找到同樣感受』，最能呼應作品哪一層意涵？",
+        src: "出處：第3頁「尋向所誌，遂迷，不復得路。」",
+        options: [
+          {k:"A", t:"真正有價值的事物往往可以被大量複製"},
+          {k:"B", t:"理想境界常令人嚮往，卻不易再次抵達"},
+          {k:"C", t:"所有旅遊景點都應該取消指標設計"},
+          {k:"D", t:"只要有地圖，就能完全複製人生經驗"}
+        ],
+        ans: "B",
+        explain: "桃花源之所以動人，在於它象徵理想世界難以再得。"
+      },
+      {
+        id: "q7",
+        text: "公民老師要學生判斷一個社區是否具有『濃厚人情味』。若以桃花源居民對漁人的態度來看，下列哪一項最能作為判斷依據？",
+        src: "出處：第2頁「便要還家，設酒、殺雞、作食。村中聞有此人，咸來問訊。」",
+        options: [
+          {k:"A", t:"居民普遍對陌生人冷淡，避免互動"},
+          {k:"B", t:"居民強調競爭，彼此不願分享資源"},
+          {k:"C", t:"居民熱情接待訪客，展現關懷與互助"},
+          {k:"D", t:"居民只願意與有權勢的人往來"}
+        ],
+        ans: "C",
+        explain: "設酒、殺雞、作食，村人又來問訊，充分表現人情淳厚。"
+      },
+      {
+        id: "q8",
+        text: "地理老師說：「有些地方雖然自然資源豐富，但若交通封閉，也可能形成與外界差異很大的生活方式。」這句話最能對應桃花源的哪項特徵？",
+        src: "出處：第1頁至第2頁「林盡水源，便得一山……初極狹，纔通人……豁然開朗。」",
+        options: [
+          {k:"A", t:"因入口隱密難行，使桃花源能長期自成一體"},
+          {k:"B", t:"因地勢平坦，所以人人都會離開家鄉"},
+          {k:"C", t:"因交通便利，桃花源才能成為商業中心"},
+          {k:"D", t:"因村民喜歡旅行，所以形成獨特文化"}
+        ],
+        ans: "A",
+        explain: "隱密而曲折的入口，是桃花源與世隔絕的重要條件。"
+      },
+      {
+        id: "q9",
+        text: "若把〈桃花源記〉放到現代閱讀，有人說它不只是寫景，更在提醒人們思考『什麼樣的生活才值得追求』。下列哪一項最符合這種讀法？",
+        src: "出處：第2頁至第3頁，桃花源生活描寫與結尾再尋不得。",
+        options: [
+          {k:"A", t:"作者主要想教人如何在山林中捕魚"},
+          {k:"B", t:"作者藉桃花源反襯現實社會，寄託對理想生活的想像"},
+          {k:"C", t:"作者只是記錄地理位置，沒有任何情感寄託"},
+          {k:"D", t:"作者想證明所有與世隔絕的地方都比外界更進步"}
+        ],
+        ans: "B",
+        explain: "作品常被理解為藉理想社會的想像，反照現實世界的不完美。"
+      },
+      {
+        id: "q10",
+        text: "若某學生讀完〈桃花源記〉後寫下心得：「有些美好，不是靠占有，而是靠珍惜與理解。」這句話最可能是從哪一個情節得到啟發？",
+        src: "出處：第3頁「不足為外人道也」與「後遂無問津者」。",
+        options: [
+          {k:"A", t:"漁人發現桃花林後立刻大量採花帶走"},
+          {k:"B", t:"桃花源居民要求漁人把消息傳遍各地"},
+          {k:"C", t:"桃花源之美因不被任意擾動，才得以保存其純粹"},
+          {k:"D", t:"太守派人尋找後，桃花源成為熱門景點"}
+        ],
+        ans: "C",
+        explain: "作品讓人感受到，美好之境未必適合被過度開發或占有。"
+      }
+    ];
+
+    function renderQuiz(){
+      const form = document.getElementById("quizForm");
+      form.innerHTML = QUESTIONS.map((q, index) => `
+        <section class="q" id="${q.id}">
+          <div class="qhead">
+            <div class="qnum">${index + 1}</div>
+            <div>
+              <div class="qtitle">${q.text}</div>
+              <div class="qsrc">${q.src}</div>
+            </div>
+          </div>
+          <div class="opts">
+            ${q.options.map(opt => `
+              <label class="opt">
+                <input type="radio" name="${q.id}" value="${opt.k}" onchange="updateProgress()">
+                <span class="dot"></span>
+                <span class="otxt">（${opt.k}）${opt.t}</span>
+              </label>
+            `).join("")}
+          </div>
+        </section>
+      `).join("");
+    }
+
+    function updateProgress(){
+      const answered = QUESTIONS.filter(q => document.querySelector(`input[name="${q.id}"]:checked`)).length;
+      document.getElementById("doneCount").textContent = answered;
+      document.getElementById("barFill").style.width = `${answered / QUESTIONS.length * 100}%`;
+    }
+
+    function scrollToTopPage(){
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+
+    function showModal(message){
+      document.getElementById("modalMsg").textContent = message;
+      document.getElementById("overlay").style.display = "flex";
+    }
+
+    function closeModal(){
+      document.getElementById("overlay").style.display = "none";
+    }
+
+    function lockQuiz(answers, score){
+      localStorage.setItem(LOCK_KEY, "true");
+      localStorage.setItem(ANSWER_KEY, JSON.stringify(answers));
+      localStorage.setItem(SCORE_KEY, String(score));
+    }
+
+    function isLocked(){
+      return localStorage.getItem(LOCK_KEY) === "true";
+    }
+
+    function restoreLockedState(){
+      if(!isLocked()) return;
+
+      const savedAnswers = JSON.parse(localStorage.getItem(ANSWER_KEY) || "{}");
+      const savedScore = Number(localStorage.getItem(SCORE_KEY) || 0);
+
+      QUESTIONS.forEach(q => {
+        const answer = savedAnswers[q.id];
+        if(answer){
+          const input = document.querySelector(`input[name="${q.id}"][value="${answer}"]`);
+          if(input) input.checked = true;
+        }
+        document.querySelectorAll(`input[name="${q.id}"]`).forEach(el => el.disabled = true);
+      });
+
+      document.getElementById("submitBtn").disabled = true;
+      updateProgress();
+      renderResult(savedScore, savedAnswers, true);
+    }
+
+    function submitQuiz(){
+      if(isLocked()){
+        showModal("這份測驗已經作答並送出，不能再次作答。");
+        return;
+      }
+
+      const unanswered = QUESTIONS
+        .map((q, i) => ({ id:q.id, num:i+1, checked:document.querySelector(`input[name="${q.id}"]:checked`) }))
+        .filter(item => !item.checked)
+        .map(item => item.num);
+
+      if(unanswered.length){
+        showModal(`你還有未作答的題目：第 ${unanswered.join("、")} 題。請完成後再送出。`);
+        return;
+      }
+
+      const userAnswers = {};
+      let score = 0;
+
+      QUESTIONS.forEach(q => {
+        const checked = document.querySelector(`input[name="${q.id}"]:checked`);
+        const value = checked ? checked.value : "";
+        userAnswers[q.id] = value;
+        if(value === q.ans) score += 10;
+      });
+
+      lockQuiz(userAnswers, score);
+
+      QUESTIONS.forEach(q => {
+        document.querySelectorAll(`input[name="${q.id}"]`).forEach(el => el.disabled = true);
+      });
+      document.getElementById("submitBtn").disabled = true;
+
+      renderResult(score, userAnswers, false);
+    }
+
+    function renderResult(score, userAnswers, restored){
+      const result = document.getElementById("result");
+      const review = document.getElementById("review");
+      const resultTitle = document.getElementById("resultTitle");
+      const resultMsg = document.getElementById("resultMsg");
+      const scoreText = document.getElementById("scoreText");
+
+      scoreText.textContent = `${score}分`;
+
+      if(score === 100){
+        resultTitle.textContent = "太棒了，全部答對！";
+        resultMsg.textContent = restored ? "這是你先前已送出的作答結果。" : "你已完成作答，且 10 題全對。";
+      }else if(score >= 70){
+        resultTitle.textContent = "表現很好！";
+        resultMsg.textContent = restored ? "這是你先前已送出的作答結果。" : "測驗已完成，請查看答錯題目的正確答案。";
+      }else{
+        resultTitle.textContent = "已完成作答";
+        resultMsg.textContent = restored ? "這是你先前已送出的作答結果。" : "請依下方檢討錯誤題目，加深理解。";
+      }
+
+      const wrongItems = QUESTIONS.filter(q => userAnswers[q.id] !== q.ans);
+
+      if(!wrongItems.length){
+        review.innerHTML = `<div class="right">恭喜你，全部答對！</div>`;
+      }else{
+        review.innerHTML = `
+          <h3 style="margin:0 0 10px;">答錯題目與正確答案</h3>
+          ${wrongItems.map((q, idx) => {
+            const user = userAnswers[q.id] || "未作答";
+            const correctText = q.options.find(o => o.k === q.ans)?.t || "";
+            return `
+              <div class="wrong">
+                <div><b>第 ${QUESTIONS.findIndex(item => item.id === q.id) + 1} 題</b></div>
+                <div>你的答案：${user}</div>
+                <div class="right">正確答案：${q.ans}（${correctText}）</div>
+                <div style="margin-top:6px;color:#475569;">解析：${q.explain}</div>
+              </div>
+            `;
+          }).join("")}
+        `;
+      }
+
+      result.style.display = "block";
+      result.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+
+    renderQuiz();
+    updateProgress();
+    restoreLockedState();
+  </script>
+</body>
+</html>
